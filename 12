@@ -1,0 +1,24 @@
+package com.example.localeswidget
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+data class Local(
+    val id: String,
+    val nombre: String,
+    val horarios: List<HorarioDia>
+) {
+    fun toJson(): JSONObject {
+        val obj = JSONObject()
+        obj.put("id", id)
+        obj.put("nombre", nombre)
+        val arr = JSONArray()
+        horarios.forEach { arr.put(it.toJson()) }
+        obj.put("horarios", arr)
+        return obj
+    }
+
+    companion object {
+        fun fromJson(obj: JSONObject): Local {
+            val id = obj.getString("id")
+            val nombre = obj.getString("nombre")
